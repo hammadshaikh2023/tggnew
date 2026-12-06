@@ -58,7 +58,7 @@ export function maskBankAccount(account?: string | null): string {
 
 /**
  * Masks API secret keys and auth tokens.
- * Example: 'sk_live_948f98a3b82193f9a' -> 'sk_live_***...3f9a'
+ * Example: 'key_example_948f...3f9a' -> 'key_***...3f9a'
  */
 export function maskSecretKey(secret?: string | null): string {
   if (!secret) return '';

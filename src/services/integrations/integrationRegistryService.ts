@@ -293,7 +293,7 @@ export const CANONICAL_PROVIDERS: ProviderDefinition[] = [
         type: 'string',
         required: true,
         description: 'IAM user key identifier with ses:SendRawEmail policy',
-        placeholder: 'AKIAIOSFODNN7EXAMPLE',
+        placeholder: 'YOUR_AWS_ACCESS_KEY_ID',
       },
       {
         key: 'secretAccessKeyRef',
@@ -786,7 +786,7 @@ const SEED_CONNECTIONS: ProviderConnection[] = [
     connectionStatus: 'SANDBOX_CONNECTED',
     configurationVersion: 1,
     config: {
-      publishableKey: 'pk_test_51MzSchool8402910',
+      publishableKey: 'pk_test_school_sandbox_demo',
       statementDescriptor: 'GARDEN SCHOOL FEES',
       timeoutMs: 10000,
     },

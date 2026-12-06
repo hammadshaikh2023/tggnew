@@ -27,13 +27,26 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       lg: 'px-5 py-2.5 text-base rounded-xl gap-2.5',
     };
 
+    const hasCustomLightText =
+      typeof className === 'string' &&
+      /(?:^|\s)text-(?:white|slate-[123]00|gray-[123]00|emerald-[123]00|teal-[123]00|blue-[123]00)(?=\s|$)/.test(
+        className
+      );
+    const hasCustomBg =
+      typeof className === 'string' && /(?:^|\s)bg-/.test(className);
+
+    const variantClass =
+      variant === 'outline' && hasCustomLightText && !hasCustomBg
+        ? 'border border-white/30 bg-white/10 hover:bg-white/20 text-white shadow-xs focus:ring-2 focus:ring-emerald-500/20'
+        : variants[variant];
+
     return (
       <button
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
           'inline-flex items-center justify-center transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none outline-hidden focus:ring-offset-1',
-          variants[variant],
+          variantClass,
           sizes[size],
           className
         )}

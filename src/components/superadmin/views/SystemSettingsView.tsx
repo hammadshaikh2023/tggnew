@@ -94,7 +94,7 @@ export const SystemSettingsView: React.FC = () => {
               />
               <Input
                 label="Stripe Public Publishable Key"
-                value="pk_live_51M08291028340192830192"
+                value="configured-via-server-env"
                 readOnly
                 disabled
               />

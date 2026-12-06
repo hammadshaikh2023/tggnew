@@ -1,8 +1,27 @@
+# Dependencies & caches
 node_modules/
+.bun/
+.vite/
+*.tsbuildinfo
+
+# Build outputs
 build/
 dist/
+server.js
 coverage/
-.DS_Store
-*.log
+
+# Environment & secrets
 .env*
 !.env.example
+*.pem
+*.key
+*.p12
+
+# Internal workspace metadata & logs
+.aistudio/
+assets/.aistudio/
+.DS_Store
+Thumbs.db
+*.log
+tmp/
+*.tmp

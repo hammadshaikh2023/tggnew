@@ -418,7 +418,7 @@ export const CreateAdHocInvoiceModal: React.FC<CreateAdHocInvoiceModalProps> = (
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Button type="button" variant="outline" size="sm" onClick={onClose} className="text-slate-300 border-slate-700 hover:bg-slate-800">
+              <Button type="button" variant="outline" size="sm" onClick={onClose} className="bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700 hover:text-white">
                 Cancel
               </Button>
               <Button type="submit" variant="primary" size="sm" className="bg-emerald-600 hover:bg-emerald-700">

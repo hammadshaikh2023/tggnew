@@ -122,7 +122,7 @@ export const TeacherAttendanceDashboardTab: React.FC<TeacherAttendanceDashboardT
           <Button
             variant="outline"
             size="sm"
-            className="border-emerald-400/40 text-white hover:bg-emerald-700/50"
+            className="bg-emerald-950/40 border-emerald-400/50 text-white hover:bg-emerald-700/60"
             onClick={() => onNavigateTab('t_register')}
           >
             Monthly Register Matrix

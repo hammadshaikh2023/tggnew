@@ -97,7 +97,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <Button
             variant="outline"
             size="sm"
-            className="border-slate-700 text-white hover:bg-slate-800 text-xs"
+            className="bg-slate-800/90 border-slate-600 text-white hover:bg-slate-700 hover:border-slate-500 text-xs font-semibold"
             onClick={() => onNavigate('/admissions-prospects')}
           >
             Inquiries

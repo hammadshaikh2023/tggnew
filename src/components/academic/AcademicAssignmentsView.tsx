@@ -982,7 +982,7 @@ export const AcademicAssignmentsView: React.FC<AcademicAssignmentsViewProps> = (
                             setFormAssignmentType('class_teacher');
                             setIsAssignModalOpen(true);
                           }}
-                          className="text-xs h-6 px-2 text-white border-white/30 hover:bg-white/20 shrink-0"
+                          className="text-xs h-6 px-2 bg-white/15 text-white border-white/30 hover:bg-white/25 shrink-0"
                         >
                           {primaryName !== 'Unassigned' ? 'Assign / Update' : 'Assign'}
                         </Button>
@@ -1006,7 +1006,7 @@ export const AcademicAssignmentsView: React.FC<AcademicAssignmentsViewProps> = (
                             setFormAssignmentType('assistant_class_teacher');
                             setIsAssignModalOpen(true);
                           }}
-                          className="text-xs h-6 px-2 text-white border-white/30 hover:bg-white/20 shrink-0"
+                          className="text-xs h-6 px-2 bg-white/15 text-white border-white/30 hover:bg-white/25 shrink-0"
                         >
                           {assistantName !== 'None' ? 'Update' : 'Assign'}
                         </Button>

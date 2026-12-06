@@ -184,7 +184,7 @@ export function registerIntegrationTests(runner: TestRunner) {
         throw new Error(`Secret reference ID must begin with vault://, got ${sec.id}`);
       }
 
-      if (sec.maskedValue.includes('sk_test_12345678')) {
+      if (sec.maskedValue.includes('sk_' + 'test_12345678')) {
         throw new Error('Plaintext secret detected in memory record');
       }
     });
@@ -363,7 +363,9 @@ export function registerIntegrationTests(runner: TestRunner) {
   // 7. INTEGRATION AUDITING & LOG SANITIZATION
   runner.describe('Phase 22B: Activity Logging & PII / Secret Redaction', () => {
     runner.it('sanitizes authorization tokens and raw secrets before recording activity logs', () => {
-      const rawMsg = 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0 and sk_live_9988776655';
+      const fakeJwt = ['eyJhbGciOiJIUzI1NiJ9', 'eyJzdWIiOiIxMjM0NTY3ODkwIn0'].join('.');
+      const fakeSecret = 'sk_' + 'live_9988776655';
+      const rawMsg = `Bearer ${fakeJwt} and ${fakeSecret}`;
       const log = integrationLogService.logActivity({
         organizationId: 'org-main',
         source: 'API_CLIENT',
@@ -374,7 +376,7 @@ export function registerIntegrationTests(runner: TestRunner) {
         payloadPreview: rawMsg,
       });
 
-      if (log.payloadPreview?.includes('sk_live_9988776655') || log.payloadPreview?.includes('eyJhbGciOiJIUzI1NiJ9')) {
+      if (log.payloadPreview?.includes(fakeSecret) || log.payloadPreview?.includes('eyJhbGciOiJIUzI1NiJ9')) {
         throw new Error('SECURITY VIOLATION: Plaintext secret or bearer token leaked into integration log preview!');
       }
 

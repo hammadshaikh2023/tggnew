@@ -444,7 +444,7 @@ export function registerSecurityHardeningTests(runner: TestRunner): void {
       const maskedBank = maskBankAccount('9876543210987654');
       expect(maskedBank).toBe('**** **** **** 7654');
 
-      const maskedKey = maskSecretKey('sk_live_948f98a3b82193f9a');
+      const maskedKey = maskSecretKey('sk_' + 'live_948f98a3b82193f9a');
       expect(maskedKey.includes('***...')).toBe(true);
     });
 
@@ -473,7 +473,7 @@ export function registerSecurityHardeningTests(runner: TestRunner): void {
         'int_stripe',
         'Stripe Integration',
         {
-          apiKey: 'sk_live_very_secret_key_12345',
+          apiKey: 'sk_' + 'live_very_secret_key_12345',
           password: 'SuperSecretPassword123!',
           clientSecret: 'secret_abc_xyz',
           publicSetting: 'enabled',

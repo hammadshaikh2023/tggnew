@@ -111,7 +111,7 @@ export const LeaveDashboardTab: React.FC<LeaveDashboardTabProps> = ({
           <Button
             variant="outline"
             size="sm"
-            className="border-teal-400/40 text-white hover:bg-teal-700/50"
+            className="bg-teal-950/40 border-teal-400/50 text-white hover:bg-teal-700/60"
             onClick={() => onNavigateTab('coverage')}
           >
             Substitute Coverage
