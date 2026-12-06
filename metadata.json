@@ -1,0 +1,7 @@
+{
+  "name": "The Great Garden School OS",
+  "description": "Enterprise-grade, secure, multi-tenant school operating system with role-based access control, unified executive command center, integration hub & API governance, cross-module analytics & institutional reporting, academic systems, student & campus operations, enterprise workflows, and digital learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

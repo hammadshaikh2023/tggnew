@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tgg_school_os_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tgg_admin
+      POSTGRES_PASSWORD: tgg_secure_local_dev_password_123
+      POSTGRES_DB: tgg_school_os
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tgg_admin -d tgg_school_os"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
